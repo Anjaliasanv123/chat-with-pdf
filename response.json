@@ -1,0 +1,15 @@
+import json
+from google.colab import files
+
+question = "What can we do to protect the planet?"
+result = {
+    "question": question,
+    "answer": ask(question),
+    "retrieved_pages": sorted({p for p, _ in search(question)})
+}
+
+with open("response.json", "w") as f:
+    json.dump(result, f, indent=2)
+
+print(json.dumps(result, indent=2))
+files.download("response.json")
